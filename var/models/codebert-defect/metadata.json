@@ -1,0 +1,9 @@
+{
+  "base_model": "microsoft/unixcoder-base",
+  "max_length": 256,
+  "lora_r": 16,
+  "epochs": 6.0,
+  "train_size": 4287,
+  "val_size": 236,
+  "test_size": 477
+}

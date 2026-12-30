@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: #111110;
+    --surface: #161614;
+    --elevated: #1e1e1b;
+    --border: #2a2a26;
+    --text: #ecebe4;
+    --muted: #8e8d85;
+    --accent: #d97736;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .font-editorial {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2f2f2a transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2f2f2a;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #46463f;
+  }
+}
+
+/* Monaco line highlight decorations */
+.monaco-line-error {
+  background: rgba(217, 83, 79, 0.16) !important;
+  border-left: 2px solid #d9534f !important;
+}
+
+.monaco-line-warning {
+  background: rgba(212, 160, 57, 0.14) !important;
+  border-left: 2px solid #d4a039 !important;
+}
+
+.monaco-line-info {
+  background: rgba(217, 119, 54, 0.16) !important;
+  border-left: 2px solid #d97736 !important;
+}
+
+.monaco-line-fix {
+  background: rgba(67, 160, 110, 0.16) !important;
+  border-left: 2px solid #43a06e !important;
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "mutable-default",
+    "category": "boundary",
+    "expected_lines": [1, 2],
+    "parse_ok": true,
+    "code": "def append_item(value, items=[]):\n    items.append(value)\n    return items\n"
+  },
+  {
+    "id": "off-by-one",
+    "category": "boundary",
+    "expected_lines": [3, 4],
+    "parse_ok": true,
+    "code": "def total(values):\n    result = 0\n    for i in range(len(values) + 1):\n        result += values[i]\n    return result\n"
+  },
+  {
+    "id": "wrong-operator",
+    "category": "operator",
+    "expected_lines": [2],
+    "parse_ok": true,
+    "code": "def add(a, b):\n    return a - b\n"
+  },
+  {
+    "id": "missing-zero-guard",
+    "category": "boundary",
+    "expected_lines": [2],
+    "parse_ok": true,
+    "code": "def average(values):\n    return sum(values) / len(values)\n"
+  },
+  {
+    "id": "none-attribute",
+    "category": "logic",
+    "expected_lines": [3],
+    "parse_ok": true,
+    "code": "def name_length(user):\n    name = user.get('name')\n    return name.strip().lower()\n"
+  },
+  {
+    "id": "wrong-variable",
+    "category": "logic",
+    "expected_lines": [4],
+    "parse_ok": true,
+    "code": "def squares(values):\n    out = []\n    for v in values:\n        out.append(values * values)\n    return out\n"
+  },
+  {
+    "id": "infinite-loop",
+    "category": "logic",
+    "expected_lines": [2, 3],
+    "parse_ok": true,
+    "code": "def countdown(n):\n    while n > 0:\n        print(n)\n    return 0\n"
+  },
+  {
+    "id": "syntax-error",
+    "category": "syntax",
+    "expected_lines": [1],
+    "parse_ok": false,
+    "code": "def broken(:\n    pass\n"
+  },
+  {
+    "id": "assignment-in-if",
+    "category": "syntax",
+    "expected_lines": [2],
+    "parse_ok": false,
+    "code": "def check(x):\n    if x = 5:\n        return True\n    return False\n"
+  },
+  {
+    "id": "shadowed-loop-var",
+    "category": "logic",
+    "expected_lines": [4],
+    "parse_ok": true,
+    "code": "def last_item(items):\n    last = None\n    for item in items:\n        last = items\n    return last\n"
+  },
+  {
+    "id": "missing-return",
+    "category": "logic",
+    "expected_lines": [2, 3],
+    "parse_ok": true,
+    "code": "def double(x):\n    result = x * 2\n"
+  },
+  {
+    "id": "int-division",
+    "category": "operator",
+    "expected_lines": [2],
+    "parse_ok": true,
+    "code": "def ratio(a, b):\n    return a // b\n"
+  },
+  {
+    "id": "swapped-args",
+    "category": "logic",
+    "expected_lines": [2],
+    "parse_ok": true,
+    "code": "def rect_area(width, height):\n    return width + height\n"
+  },
+  {
+    "id": "wrong-index",
+    "category": "boundary",
+    "expected_lines": [3],
+    "parse_ok": true,
+    "code": "def first_and_last(values):\n    first = values[0]\n    last = values[0]\n    return first, last\n"
+  },
+  {
+    "id": "and-or-mixup",
+    "category": "logic",
+    "expected_lines": [2],
+    "parse_ok": true,
+    "code": "def is_teen(age):\n    return age > 12 or age < 20\n"
+  },
+  {
+    "id": "class-attr-shared",
+    "category": "boundary",
+    "expected_lines": [2],
+    "parse_ok": true,
+    "code": "class Cart:\n    items = []\n\n    def add(self, item):\n        self.items.append(item)\n"
+  },
+  {
+    "id": "dict-key-error",
+    "category": "logic",
+    "expected_lines": [3],
+    "parse_ok": true,
+    "code": "def get_count(counter, key):\n    value = counter.get(key)\n    return value + 1\n"
+  },
+  {
+    "id": "else-on-for",
+    "category": "logic",
+    "expected_lines": [3, 4],
+    "parse_ok": true,
+    "code": "def find_negative(values):\n    for v in values:\n        if v < 0:\n            return v\n    else:\n        return None\n"
+  },
+  {
+    "id": "chained-compare",
+    "category": "boundary",
+    "expected_lines": [2],
+    "parse_ok": true,
+    "code": "def between(x, low, high):\n    return low < x > high\n"
+  },
+  {
+    "id": "unreachable-return",
+    "category": "logic",
+    "expected_lines": [3],
+    "parse_ok": true,
+    "code": "def sign(x):\n    if x >= 0:\n        return -1\n    return 1\n"
+  },
+  {
+    "id": "solid-srp-ocp",
+    "category": "design_smell",
+    "expected_lines": [2, 3],
+    "parse_ok": true,
+    "is_design": true,
+    "code": "class DiscountService:\n    def calculate(self, kind, price):\n        if kind == 'vip':\n            final = price * 0.8\n        elif kind == 'student':\n            final = price * 0.9\n        elif kind == 'regular':\n            final = price\n        else:\n            final = price\n        print(f'Receipt: {final}')\n        return final\n"
+  },
+  {
+    "id": "solid-dip",
+    "category": "design_smell",
+    "expected_lines": [7],
+    "parse_ok": true,
+    "is_design": true,
+    "code": "class EmailSender:\n    def send(self, msg):\n        return f'sent:{msg}'\n\nclass OrderService:\n    def __init__(self):\n        self.sender = EmailSender()\n\n    def checkout(self, item):\n        return self.sender.send(item)\n"
+  },
+  {
+    "id": "solid-lsp",
+    "category": "design_smell",
+    "expected_lines": [10],
+    "parse_ok": true,
+    "code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    def set_width(self, w):\n        self.width = w\n    def area(self):\n        return self.width * self.height\n\nclass Square(Rectangle):\n    def __init__(self, side):\n        super().__init__(side, side)\n    def set_width(self, w):\n        self.width = w\n        self.height = w\n"
+  },
+  {
+    "id": "mutate-while-iterating",
+    "category": "design_smell",
+    "expected_lines": [3, 4],
+    "parse_ok": true,
+    "code": "def remove_negatives(nums):\n    for n in nums:\n        if n < 0:\n            nums.remove(n)\n    return nums\n"
+  }
+]

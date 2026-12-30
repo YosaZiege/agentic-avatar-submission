@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Runtime state (keep trained LoRA classifier tracked so git clone works out of the box)
+var/*
+!var/models/
+var/models/*
+!var/models/codebert-defect/
+*.sqlite3
+*.jsonl
+
+# Models / data (large files live outside git)
+data/
+!ml/classifier/data/
+ml/classifier/data/mutations.jsonl
+!ml/classifier/data/mutations.jsonl.gz
+!ml/data/.gitkeep
+
+# Env
+.env
+.env.local
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
